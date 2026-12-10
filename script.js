@@ -154,7 +154,11 @@ signupForm.addEventListener("submit", async (e) => {
 
 
 // LOGIN
+// LOGIN
 
+console.log("LOGIN SCRIPT LOADED");
+
+loginForm.addEventListener("submit", async (e) => {
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
