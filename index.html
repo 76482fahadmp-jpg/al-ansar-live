@@ -22,12 +22,8 @@
       <div id="authForms">
 
         <div class="tabs">
-          <button id="loginTab" class="tab active">
-            Login
-          </button>
-          <button id="signupTab" class="tab">
-            Sign Up
-          </button>
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="signupTab" class="tab">Sign Up</button>
         </div>
 
         <form id="loginForm">
@@ -42,9 +38,7 @@
           <input type="password" id="loginPassword"
             placeholder="Enter password" required>
 
-          <button type="submit" class="main-btn">
-            Login
-          </button>
+          <button type="submit" class="main-btn">Login</button>
         </form>
 
         <form id="signupForm" class="hidden">
@@ -73,111 +67,157 @@
 
       </div>
 
-     <div id="userPanel" class="hidden">
+      <div id="userPanel" class="hidden">
 
-<!-- STUDENT NOTIFICATIONS -->
-<section id="notificationPanel" class="waste-report">
-  <h2>🔔 Notifications</h2>
-  <div id="notificationsList">
-    <p>Notifications loading...</p>
-  </div>
-</section>
+        <!-- STUDENT NOTIFICATIONS -->
+        <section id="notificationPanel" class="waste-report">
+          <h2>🔔 Notifications</h2>
+          <div id="notificationsList">
+            <p>Notifications loading...</p>
+          </div>
+        </section>
 
-  <div class="chat-header">
-    <div>
-      <h2>Al-Ansar Live Chat 💬</h2>
-      <p id="userInfo"></p>
-    </div>
+        <div class="chat-header">
+          <div>
+            <h2>Al-Ansar Live Chat 💬</h2>
+            <p id="userInfo"></p>
+          </div>
 
-    <button id="logoutBtn" class="main-btn">
-      Logout
-    </button>
-  </div>
+          <button id="logoutBtn" class="main-btn">
+            Logout
+          </button>
+        </div>
 
-  <div id="chatMessages" class="chat-messages">
-    <p class="chat-placeholder">
-      Welcome! Start chatting with your friends.
-    </p>
-  </div>
+        <div id="chatMessages" class="chat-messages">
+          <p class="chat-placeholder">
+            Welcome! Start chatting with your friends.
+          </p>
+        </div>
 
-  <form id="chatForm" class="chat-form">
-    <input
-      type="text"
-      id="chatInput"
-      placeholder="Type your message..."
-      maxlength="1000"
-      autocomplete="off"
-      required
-    >
+        <form id="chatForm" class="chat-form">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type your message..."
+            maxlength="1000"
+            autocomplete="off"
+            required
+          >
 
-    <button type="submit" id="sendBtn" class="main-btn">
-      Send
-    </button>
-  </form>
+          <button type="submit" id="sendBtn" class="main-btn">
+            Send
+          </button>
+        </form>
 
-<hr>
+        <hr>
 
-<section class="waste-report">
-  <h2>🗑️ Waste Report</h2>
-  <p>മാലിന്യം കണ്ട സ്ഥലം ഞങ്ങളെ അറിയിക്കുക.</p>
+        <!-- WASTE REPORT -->
+        <section class="waste-report">
+          <h2>🗑️ Waste Report</h2>
+          <p>മാലിന്യം കണ്ട സ്ഥലം ഞങ്ങളെ അറിയിക്കുക.</p>
 
-  <form id="wasteReportForm">
-    <label>സ്ഥലം (Location)</label>
-    <input
-      type="text"
-      id="reportLocation"
-      placeholder="ഉദാ: കോളേജ് ഗേറ്റ്"
-      maxlength="140"
-      required
-    >
+          <form id="wasteReportForm">
+            <label>സ്ഥലം (Location)</label>
+            <input
+              type="text"
+              id="reportLocation"
+              placeholder="ഉദാ: കോളേജ് ഗേറ്റ്"
+              maxlength="140"
+              required
+            >
 
-    <label>മാലിന്യത്തിന്റെ വിവരം</label>
-    <textarea
-      id="reportDetails"
-      placeholder="എന്ത് മാലിന്യമാണ് കണ്ടത്?"
-      maxlength="700"
-    ></textarea>
+            <label>മാലിന്യത്തിന്റെ വിവരം</label>
+            <textarea
+              id="reportDetails"
+              placeholder="എന്ത് മാലിന്യമാണ് കണ്ടത്?"
+              maxlength="700"
+            ></textarea>
 
-    <button type="submit" id="reportBtn" class="main-btn">
-      Report Waste
-    </button>
-  </form>
+            <button type="submit" id="reportBtn" class="main-btn">
+              Report Waste
+            </button>
+          </form>
 
-  <p id="reportMessage"></p>
-</section>
+          <p id="reportMessage"></p>
+        </section>
 
-<!-- ADMIN WASTE DASHBOARD -->
-<section id="adminWastePanel" class="waste-report hidden">
+        <!-- ADMIN WASTE DASHBOARD -->
+        <section id="adminWastePanel" class="waste-report hidden">
 
-  <hr>
+          <hr>
 
-  <h2>🛡️ Admin Waste Dashboard</h2>
-  <p>വിദ്യാർത്ഥികൾ അയച്ച മാലിന്യ റിപ്പോർട്ടുകൾ</p>
-<div class="dashboard-stats">
+          <h2>🛡️ Admin Waste Dashboard</h2>
+          <p>വിദ്യാർത്ഥികൾ അയച്ച മാലിന്യ റിപ്പോർട്ടുകൾ</p>
 
-  <div class="stat-card total">
-    <h3>Total Reports</h3>
-    <strong id="totalReports">0</strong>
-  </div>
+          <div class="dashboard-stats">
 
-  <div class="stat-card pending">
-    <h3>Pending</h3>
-    <strong id="pendingReports">0</strong>
-  </div>
+            <div class="stat-card total">
+              <h3>Total Reports</h3>
+              <strong id="totalReports">0</strong>
+            </div>
 
-  <div class="stat-card resolved">
-    <h3>Resolved</h3>
-    <strong id="resolvedReports">0</strong>
-  </div>
+            <div class="stat-card pending">
+              <h3>Pending</h3>
+              <strong id="pendingReports">0</strong>
+            </div>
 
-</div>
-  <div id="wasteReportsList">
-    <p>Reports loading...</p>
-  </div>
+            <div class="stat-card resolved">
+              <h3>Resolved</h3>
+              <strong id="resolvedReports">0</strong>
+            </div>
 
-</section>
+          </div>
 
-</div>
+          <div id="wasteReportsList">
+            <p>Reports loading...</p>
+          </div>
+
+        </section>
+
+        <!-- PRIVATE CHAT -->
+        <section id="privateChatSection" class="waste-report">
+
+          <hr>
+
+          <h2>🔒 Private Chat</h2>
+
+          <div id="adminStudentList" class="hidden">
+            <h3>👥 Students</h3>
+            <div id="studentsList"></div>
+          </div>
+
+          <h3 id="privateChatTitle">
+            Select a student to chat
+          </h3>
+
+          <div id="privateChatMessages" class="chat-messages">
+            <p>Select a student to start chatting.</p>
+          </div>
+
+          <form id="privateChatForm" class="chat-form">
+            <input
+              type="text"
+              id="privateChatInput"
+              placeholder="Type a private message..."
+              maxlength="1000"
+              autocomplete="off"
+              required
+            >
+
+            <button
+              type="submit"
+              id="privateChatSendBtn"
+              class="main-btn"
+            >
+              Send
+            </button>
+          </form>
+
+          <p id="privateChatStatus"></p>
+
+        </section>
+
+      </div>
 
     </div>
 
