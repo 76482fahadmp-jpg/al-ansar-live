@@ -685,3 +685,235 @@ onAuthStateChanged(auth, (user) => {
     }
   );
 });
+
+
+// ===================================
+// PRIVATE CHAT SYSTEM
+// ===================================
+
+const privateChatForm =
+  document.getElementById("privateChatForm");
+
+const privateChatInput =
+  document.getElementById("privateChatInput");
+
+const privateChatMessages =
+  document.getElementById("privateChatMessages");
+
+const privateChatTitle =
+  document.getElementById("privateChatTitle");
+
+const privateChatStatus =
+  document.getElementById("privateChatStatus");
+
+const adminStudentList =
+  document.getElementById("adminStudentList");
+
+const studentsList =
+  document.getElementById("studentsList");
+
+const privateChatSendBtn =
+  document.getElementById("privateChatSendBtn");
+
+let selectedStudentId = null;
+let selectedStudentName = "";
+let unsubscribePrivateMessages = null;
+let unsubscribeStudents = null;
+
+// Open a student's private conversation
+function openPrivateChat(studentId, studentName) {
+  selectedStudentId = studentId;
+  selectedStudentName = studentName;
+
+  privateChatTitle.textContent =
+    "Private Chat: " + studentName;
+
+  privateChatMessages.replaceChildren();
+  privateChatStatus.textContent = "";
+  privateChatSendBtn.disabled = false;
+
+  if (unsubscribePrivateMessages) {
+    unsubscribePrivateMessages();
+    unsubscribePrivateMessages = null;
+  }
+
+  const privateMessagesQuery = query(
+    collection(db, "privateMessages", studentId, "messages"),
+    orderBy("createdAt", "asc")
+  );
+
+  unsubscribePrivateMessages = onSnapshot(
+    privateMessagesQuery,
+    (snapshot) => {
+      privateChatMessages.replaceChildren();
+
+      if (snapshot.empty) {
+        privateChatMessages.textContent =
+          "No private messages yet.";
+        return;
+      }
+
+      snapshot.forEach((messageDoc) => {
+        const data = messageDoc.data();
+
+        const box = document.createElement("div");
+        box.className = "chat-message";
+
+        const sender = document.createElement("strong");
+        sender.textContent = data.senderName || "User";
+
+        const text = document.createElement("p");
+        text.textContent = data.text || "";
+
+        box.append(sender, text);
+
+        if (data.createdAt) {
+          const time = document.createElement("small");
+          time.textContent =
+            data.createdAt.toDate().toLocaleString();
+          box.appendChild(time);
+        }
+
+        privateChatMessages.appendChild(box);
+      });
+
+      privateChatMessages.scrollTop =
+        privateChatMessages.scrollHeight;
+    },
+    (error) => {
+      console.error("Private chat error:", error);
+      privateChatMessages.textContent =
+        "Private messages load ആയില്ല. Rules പരിശോധിക്കുക.";
+    }
+  );
+}
+
+// Send a private message
+privateChatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+  const text = privateChatInput.value.trim();
+
+  if (!user || !selectedStudentId || !text) return;
+
+  privateChatSendBtn.disabled = true;
+
+  try {
+    await addDoc(
+      collection(
+        db,
+        "privateMessages",
+        selectedStudentId,
+        "messages"
+      ),
+      {
+        text: text,
+        senderId: user.uid,
+        senderName: user.displayName || user.email,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    privateChatInput.value = "";
+    privateChatStatus.textContent = "Message sent!";
+  } catch (error) {
+    console.error("Private message send error:", error);
+    privateChatStatus.textContent =
+      "Message അയയ്ക്കാൻ കഴിഞ്ഞില്ല. Rules പരിശോധിക്കുക.";
+  } finally {
+    privateChatSendBtn.disabled = false;
+    privateChatInput.focus();
+  }
+});
+
+// Login status for private chat
+onAuthStateChanged(auth, (user) => {
+  if (unsubscribePrivateMessages) {
+    unsubscribePrivateMessages();
+    unsubscribePrivateMessages = null;
+  }
+
+  if (unsubscribeStudents) {
+    unsubscribeStudents();
+    unsubscribeStudents = null;
+  }
+
+  selectedStudentId = null;
+  selectedStudentName = "";
+
+  studentsList.replaceChildren();
+  privateChatMessages.replaceChildren();
+
+  if (!user) {
+    privateChatTitle.textContent = "Login to use Private Chat";
+    privateChatStatus.textContent = "";
+    adminStudentList.classList.add("hidden");
+    privateChatSendBtn.disabled = true;
+    return;
+  }
+
+  if (user.uid === ADMIN_UID) {
+    adminStudentList.classList.remove("hidden");
+    privateChatTitle.textContent =
+      "Select a student to start chatting.";
+
+    privateChatSendBtn.disabled = true;
+
+    unsubscribeStudents = onSnapshot(
+      collection(db, "users"),
+      (snapshot) => {
+        studentsList.replaceChildren();
+
+        snapshot.forEach((studentDoc) => {
+          const student = studentDoc.data();
+
+          if (student.uid === ADMIN_UID) return;
+
+          const studentBtn = document.createElement("button");
+          studentBtn.type = "button";
+          studentBtn.textContent =
+            student.name || student.email || student.uid;
+
+          studentBtn.addEventListener("click", () => {
+            openPrivateChat(
+              student.uid,
+              student.name || student.email || "Student"
+            );
+          });
+
+          studentsList.appendChild(studentBtn);
+        });
+
+        if (studentsList.children.length === 0) {
+          studentsList.textContent = "No students found.";
+        }
+      },
+      (error) => {
+        console.error("Students loading error:", error);
+        studentsList.textContent =
+          "Students load ആയില്ല. Users Rules പരിശോധിക്കുക.";
+      }
+    );
+
+  } else {
+    adminStudentList.classList.add("hidden");
+
+    openPrivateChat(
+      user.uid,
+      user.displayName || user.email || "Student"
+    );
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
+
